@@ -144,3 +144,11 @@ details.nv-faq[open] .nv-plus { transform: rotate(45deg); }
   .nv-bk-slot { transition: none; }
   .nv-bk-slot:hover { transform: none; }
 }
+
+/* Wide booking pop-up: room for TidyCal's side-by-side layout; full screen on phones. */
+.nv-bk-content.nv-bk-wide { width: min(1080px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 22px 22px 18px; border-radius: 24px; }
+.nv-bk-wide .nv-bk-box { border-radius: 18px; box-shadow: none; }
+@media (max-width: 640px) {
+  .nv-bk-content.nv-bk-wide { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; padding: 14px 8px 8px; }
+  .nv-bk-wide .nv-bk-close { top: 8px; right: 8px; }
+}

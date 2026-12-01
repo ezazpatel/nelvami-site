@@ -19,7 +19,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       <Dialog.Root open={isOpen} onOpenChange={setOpen}>
         <Dialog.Portal>
           <Dialog.Overlay className="nv-bk-overlay" />
-          <Dialog.Content className="nv-bk-content" aria-describedby="nv-bk-desc" data-testid="dialog-booking"
+          <Dialog.Content className="nv-bk-content nv-bk-wide" aria-describedby="nv-bk-desc" data-testid="dialog-booking"
             onCloseAutoFocus={(e) => {
               e.preventDefault();
               const el = returnTo.current;
@@ -72,14 +72,14 @@ function BookingBody() {
       <Dialog.Close className="nv-bk-close" aria-label="Close" data-testid="button-close-booking">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </Dialog.Close>
-      <Dialog.Title className="nv-display" style={{ margin: '8px 0 0', fontSize: 'clamp(30px,6vw,44px)', lineHeight: 1.05, letterSpacing: '-0.035em', textAlign: 'center' }}>
+      <Dialog.Title className="nv-display" style={{ margin: '4px 48px 0', fontSize: 'clamp(22px,3.2vw,30px)', lineHeight: 1.1, letterSpacing: '-0.03em', textAlign: 'center' }}>
         See your own bills handled in 15 minutes.
       </Dialog.Title>
-      <Dialog.Description id="nv-bk-desc" style={{ margin: '12px auto 22px', color: 'var(--nv-body)', fontSize: 17, textAlign: 'center', maxWidth: 460 }}>
+      <Dialog.Description id="nv-bk-desc" style={{ margin: '6px auto 14px', color: 'var(--nv-body)', fontSize: 15, textAlign: 'center', maxWidth: 520 }}>
         Pick a time. Ezaz shows you Nelvami on bills like yours. Nothing to prepare.
       </Dialog.Description>
-      <div className="nv-bk-box" style={{ padding: 8 }}>
-        <TidyCalEmbed />
+      <div className="nv-bk-box" style={{ padding: 0, overflow: 'hidden' }}>
+        <TidyCalEmbed minHeight={600} />
       </div>
     </>
   );
