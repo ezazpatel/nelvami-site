@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 const FILM_SRC = '/film/story.html';
 const VERTICAL_FILM_SRC = '/film/story-vertical.html';
 // Set to true once both film files are in /public/film/. Until then the text card below is shown.
-const FILM_READY = false;
+const FILM_READY = true;
 
 function useMediaQuery(media: string) {
   const [matches, setMatches] = useState(false);
@@ -51,7 +51,6 @@ export function FilmEmbed() {
                   src={phone ? VERTICAL_FILM_SRC : FILM_SRC}
                   title="Animation: how Nelvami handles your accounts payable"
                   sandbox="allow-scripts"
-                  loading="lazy"
                   style={{ display: 'block', width: '100%', height: '100%', border: 0 }}
                 />
               )}
