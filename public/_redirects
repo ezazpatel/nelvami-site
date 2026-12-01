@@ -1,0 +1,3 @@
+# The password-protected demo stays on Replit. Switch the target to https://demo.nelvami.com/ once that subdomain is live.
+/demo    https://nelvami.replit.app/api/demo/  302
+/demo/*  https://nelvami.replit.app/api/demo/  302

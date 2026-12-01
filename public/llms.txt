@@ -1,0 +1,11 @@
+# Nelvami
+
+> Nelvami is one chat for all your accounts payable, built in Canada for Canadian property managers. It logs in to utility portals, collects and reads bills, checks them, follows the client's GL coding rules and posts them to the accounting system. Property managers only review the few bills that need a person, and can ask about any bill in plain words.
+
+## Pages
+
+- [How it works](https://nelvami.com/how-it-works): from portal login to posted bill, setup steps and common questions
+- [Pricing](https://nelvami.com/pricing): one monthly fee priced by the number of doors managed, everything included
+- [Security](https://nelvami.com/security): data stored in Canada on AWS Canada (Central), access logged, never used to train AI
+- [About](https://nelvami.com/about): why Nelvami exists and who it is for
+- [Book a call](https://nelvami.com/book): 15-minute video call with the founder
