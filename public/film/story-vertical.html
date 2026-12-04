@@ -438,7 +438,7 @@ const scenes=[
 /* 7 your rules, your system (wording to match the screenshot) */
 {d:5,dark:1,say:'Nelvami follows your coding rules: Riverside Flats, Building B, 5110 Gas, then Yardi. Set up for the system you already use. Nothing to change.',build(s){
   const N=[['Property','Riverside Flats'],['Building','Building B'],['GL code','5110 Gas'],['Your system','Yardi']];
-  s.innerHTML='<div class="hd rv">Nelvami follows your coding rules.</div><div class="path">'+N.map((n,i)=>(i?'<span class="chev">'+ic.chev+'</span>':'')+'<div class="node'+(i==3?' sys':'')+'"><small>'+n[0]+'</small><div>'+n[1]+'</div></div>').join('')+'</div><div class="mcard rv"><b>ATCO Gas</b><span>$4,812.36</span><em>✓ Posted</em></div><div class="sysl rv">It posts to the system you already use.<br><span>Nothing to change.</span></div>';
+  s.innerHTML='<div class="hd rv">Nelvami follows your coding rules.</div><div class="path">'+N.map((n,i)=>(i?'<span class="chev">'+ic.chev+'</span>':'')+'<div class="node'+(i==3?' sys':'')+'"><small>'+n[0]+'</small><div>'+n[1]+'</div></div>').join('')+'</div><div class="mcard rv"><b>ATCO Gas</b><span>$4,812.36</span><em>✓ Ready</em></div><div class="sysl rv">Set up for the system you already use.<br><span>Nothing to change.</span></div>';
   const nd=qa(s,'.node'),mc=q(s,'.mcard'),X=i=>(328+i*152)+'px';mc.style.top=X(0);
   const a=[[100,()=>on(q(s,'.hd'))],[250,()=>on(mc)]];
   nd.forEach((e,i)=>a.push([500+i*500,()=>{on(e);mc.style.top=X(i)}]));
