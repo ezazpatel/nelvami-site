@@ -8,14 +8,14 @@ const QS = [
   { q: 'What needs me today?', a: 'Overnight I fetched 46 utility bills and 12 invoices. 55 matched your rules and are posted to Yardi. Three need a quick yes from you, starting with an ATCO bill at Riverside that is up 138%.', src: '58 bills · Nov 23', meta: 'Takes about 2 minutes' },
   { q: 'Do we have every EPCOR bill?', a: 'Yes. All 212 accounts have their November bill. The last one came in at 6:02 this morning, and every one is coded to its property and unit.', src: '212 EPCOR accounts', meta: 'Nothing missing' },
   { q: 'Why is the ATCO bill so high?', a: 'Riverside Building B used 1,612 GJ of gas this month against a normal 662 GJ, with similar weather. That is up 138% and usually points to a stuck boiler valve or a leak. I would send maintenance before the next cycle.', src: 'ATCO Gas · Oct 15 to Nov 14', meta: 'Compared with the last 6 bills' },
-  { q: 'When did we last pay the plumber?', a: 'Northside Plumbing was last paid C$1,146.60 on Nov 10 for a hot water valve at Riverside Flats, Unit 304. They have since sent the same invoice again, so I held that copy as a duplicate.', src: 'INV-20431 · Audit trail', meta: 'Answered from 2 records' },
+  { q: 'When did we last pay the plumber?', a: 'Northside Plumbing was last paid $1,146.60 on Nov 10 for a hot water valve at Riverside Flats, Unit 304. They have since sent the same invoice again, so I held that copy as a duplicate.', src: 'INV-20431 · Audit trail', meta: 'Answered from 2 records' },
 ];
 
 const BILLS = [
-  { vendor: 'ATCO Gas', where: 'Riverside Flats · Building B boiler', amount: 'C$4,812.36', flag: 'Up 138% on normal', why: 'Gas use jumped while the weather did not. That usually means a stuck boiler valve or a leak.', tip: 'approve it, and send maintenance to check the boiler this week.', ok: 'Approved and posted to Yardi. Maintenance ticket drafted for Building B.', no: 'Rejected. Held for review with ATCO.' },
-  { vendor: 'Northside Plumbing', where: 'Riverside Flats · Unit 304', amount: 'C$1,146.60', flag: 'Already paid Nov 10', why: 'Same invoice number as one paid by EFT two weeks ago. It looks like they sent it twice.', tip: 'reject it as a duplicate. I will let the vendor know.', ok: 'Approved. Note: this one was already paid once.', no: 'Rejected as a duplicate. C$1,146.60 saved. Vendor notified.' },
-  { vendor: 'EPCOR', where: 'Millcreek · Unit 1207', amount: 'C$86.42', flag: 'Tenant moved in Oct 1', why: 'This unit is leased, but the power is still in your name. You have paid C$170.53 that the tenant owes.', tip: 'approve it, and I will draft the transfer and the recharge to the tenant.', ok: 'Approved. Transfer to tenant and C$170.53 recharge drafted.', no: 'Rejected. Flagged for the leasing team.' },
-  { vendor: 'ENMAX', where: 'Bow Crossing · Common areas', amount: 'C$2,876.10', flag: 'Corrected bill', why: 'ENMAX reissued last month with a lower amount. The old bill for C$3,140.55 is already voided.', tip: 'approve the corrected bill. You save C$264.45.', ok: 'Approved the corrected bill and posted to Yardi. C$264.45 saved.', no: 'Rejected. Kept the old bill on hold.' },
+  { vendor: 'ATCO Gas', where: 'Riverside Flats · Building B boiler', amount: '$4,812.36', flag: 'Up 138% on normal', why: 'Gas use jumped while the weather did not. That usually means a stuck boiler valve or a leak.', tip: 'approve it, and send maintenance to check the boiler this week.', ok: 'Approved and posted to Yardi. Maintenance ticket drafted for Building B.', no: 'Rejected. Held for review with ATCO.' },
+  { vendor: 'Northside Plumbing', where: 'Riverside Flats · Unit 304', amount: '$1,146.60', flag: 'Already paid Nov 10', why: 'Same invoice number as one paid by EFT two weeks ago. It looks like they sent it twice.', tip: 'reject it as a duplicate. I will let the vendor know.', ok: 'Approved. Note: this one was already paid once.', no: 'Rejected as a duplicate. $1,146.60 saved. Vendor notified.' },
+  { vendor: 'EPCOR', where: 'Millcreek · Unit 1207', amount: '$86.42', flag: 'Tenant moved in Oct 1', why: 'This unit is leased, but the power is still in your name. You have paid $170.53 that the tenant owes.', tip: 'approve it, and I will draft the transfer and the recharge to the tenant.', ok: 'Approved. Transfer to tenant and $170.53 recharge drafted.', no: 'Rejected. Flagged for the leasing team.' },
+  { vendor: 'ENMAX', where: 'Bow Crossing · Common areas', amount: '$2,876.10', flag: 'Corrected bill', why: 'ENMAX reissued last month with a lower amount. The old bill for $3,140.55 is already voided.', tip: 'approve the corrected bill. You save $264.45.', ok: 'Approved the corrected bill and posted to Yardi. $264.45 saved.', no: 'Rejected. Kept the old bill on hold.' },
 ];
 
 const Arrow = () => (
@@ -129,7 +129,7 @@ const STEPS = [
   { tag: 'Nelvami · every night', you: false, t: 'It runs itself', b: 'Bills are fetched, checked and coded overnight. Routine ones post on rules you set. Only the odd ones wait for you.' },
   { tag: 'You · a few taps', you: true, t: 'Say yes', b: 'Approve the flagged bills one at a time with a short note. Ask anything whenever you like. That is the job now.' },
 ];
-const MONEY = [['C$9,479', 'One bill listed twice in the payables sheet for six months.'], ['C$9,970', 'Four bills identical to the month before, to the cent.'], ['C$338.61', 'A credit left behind on a closed account, never claimed.']];
+const MONEY = [['$9,479', 'One bill listed twice in the payables sheet for six months.'], ['$9,970', 'Four bills identical to the month before, to the cent.'], ['$338.61', 'A credit left behind on a closed account, never claimed.']];
 const SYS = ['Yardi Voyager', 'QuickBooks', 'Xero', 'Buildium', 'Rent Manager', 'Condo Manager'];
 const UTIL = ['EPCOR', 'ATCO', 'ENMAX', 'Direct Energy', 'Telus', 'and more'];
 
@@ -201,7 +201,7 @@ export default function Home() {
         <div className="nv-wrap flex flex-col" style={{ paddingTop: 88, paddingBottom: 88, gap: 36 }}>
           <Reveal style={{ maxWidth: 760 }}>
             <H2 style={{ marginBottom: 12 }}>And it finds money you did not know you were losing.</H2>
-            <p style={{ margin: 0, color: '#c9cfcf', fontSize: 18 }}>One pass over a real 75-account Edmonton portfolio, February to November 2026:</p>
+            <p style={{ margin: 0, color: '#c9cfcf', fontSize: 18 }}>One pass over a real 75-account portfolio, February to November 2026:</p>
           </Reveal>
           <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px,100%), 1fr))', gap: 20 }}>
             {MONEY.map(([v, d], k) => (
@@ -235,7 +235,7 @@ export default function Home() {
           </div>
         </Reveal>
         <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px,100%), 1fr))', gap: 28 }}>
-          {[['Your data stays in Canada', 'Encrypted at rest and in transit, hosted in Canada.'], ['Passwords nobody can see', 'Portal logins live in an encrypted vault, with two-factor sign-in for every user.'], ['Nothing moves without you', 'Bills post only after your approval or a rule you set, and every step is on record.']].map(([t, d], k) => (
+          {[['Your data is encrypted', 'Encrypted at rest and in transit, and never used to train AI.'], ['Passwords nobody can see', 'Portal logins live in an encrypted vault, with two-factor sign-in for every user.'], ['Nothing moves without you', 'Bills post only after your approval or a rule you set, and every step is on record.']].map(([t, d], k) => (
             <Reveal key={t} delay={k * 90}>
               <h3 style={{ margin: '0 0 6px', fontSize: 18, fontWeight: 600 }}>{t}</h3>
               <p style={{ margin: 0, color: 'var(--nv-body)', fontSize: 16 }}>{d}</p>

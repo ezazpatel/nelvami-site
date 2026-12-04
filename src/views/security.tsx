@@ -1,7 +1,7 @@
 import { CtaBand, Faq, Grid, H2, PageIntro, Reveal, SimpleCard } from '@/components/site';
 
 const ITEMS = [
-  ['Your data stays in Canada', 'Everything is stored on servers in Canada, encrypted at rest and in transit.'],
+  ['Encrypted everywhere', 'Your data is encrypted at rest and in transit.'],
   ['Passwords nobody can read', 'Portal logins sit in an encrypted vault. Not even our team can see them.'],
   ['Two-step sign-in for everyone', 'Every user signs in with a password and a second step on their phone.'],
   ['Nothing moves without you', 'Bills post only after an approval or a rule you set. Nelvami never pays bills or moves money.'],
@@ -40,7 +40,6 @@ export default function Security() {
         </Reveal>
       </section>
       <Faq title="Security questions" items={[
-        ['Where is our data stored?', 'In Canada, on Amazon Web Services in the Canada (Central) region.'],
         ['Who at Nelvami can see our data?', 'Only the people supporting your account, and only when needed to help you. Every access is logged.'],
         ['Do you use our data to train AI?', 'No. Your data is used only to run your account.'],
         ['Can we get a copy of your security details for our board?', 'Yes. Ask on your call and we will send a one-page summary.'],

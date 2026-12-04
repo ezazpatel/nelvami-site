@@ -3,6 +3,6 @@ import Page from '@/layouts/Page.astro';
 import App from '@/App';
 const schema = [{ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Nelvami', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: 'One chat for all your accounts payable. Nelvami collects, reads and checks utility bills and invoices, follows your coding rules, and lets property managers review and approve them in one chat.', publisher: { '@id': 'https://nelvami.com/#organization' } }];
 ---
-<Page title="Nelvami | Accounts payable and utility bill automation for property managers" description="Nelvami collects, reads and checks your bills, follows your coding rules, and lets you review and approve them in one chat. Built in Canada for property managers." path="/" schema={schema}>
+<Page title="Nelvami | Accounts payable and utility bill automation for property managers" description="Nelvami collects, reads and checks your bills, follows your coding rules, and lets you review and approve them in one chat. Built for property managers." path="/" schema={schema}>
   <App client:load view="home" path="/" />
 </Page>

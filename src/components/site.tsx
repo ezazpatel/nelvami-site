@@ -95,7 +95,7 @@ export function Footer() {
       <div className="nv-wrap flex flex-wrap justify-between" style={{ paddingTop: 40, paddingBottom: 40, gap: 32, fontSize: 14, color: 'var(--nv-mute)' }}>
         <div className="flex flex-col" style={{ gap: 6, maxWidth: 320 }}>
           <span className="nv-display" style={{ fontSize: 20, color: 'var(--nv-ink)', letterSpacing: '-0.02em' }}>Nelvami</span>
-          <span>One chat for all your accounts payable. Built in Canada for Canadian property managers.</span>
+          <span>One chat for all your accounts payable. Built for property managers.</span>
         </div>
         <div className="flex flex-wrap" style={{ gap: 48 }}>
           <div className="flex flex-col" style={{ gap: 8 }}>

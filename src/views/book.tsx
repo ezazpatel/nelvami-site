@@ -18,10 +18,10 @@ export default function Book() {
           </ul>
           <div className="nv-card nv-rise flex items-center" style={{ marginTop: 8, gap: 14, borderRadius: 18, padding: '16px 18px', animationDelay: '240ms' }}>
             <div className="nv-display flex items-center justify-center" aria-hidden="true" style={{ width: 52, height: 52, flex: 'none', borderRadius: '50%', background: 'var(--nv-sand)', fontSize: 20, color: 'var(--nv-rust)' }}>E</div>
-            <div><div style={{ fontWeight: 600 }}>You’ll talk to Ezaz</div><div style={{ fontSize: 15, color: 'var(--nv-mute)' }}>Founder, based in Edmonton</div></div>
+            <div><div style={{ fontWeight: 600 }}>You’ll talk to Ezaz</div><div style={{ fontSize: 15, color: 'var(--nv-mute)' }}>Founder of Nelvami</div></div>
           </div>
           <div className="nv-rise" style={{ borderLeft: '2px solid var(--nv-teal)', paddingLeft: 16, marginTop: 2, color: 'var(--nv-body)', fontSize: 14, animationDelay: '300ms' }}>
-            <strong style={{ color: 'var(--nv-ink)' }}>Where:</strong> Video call · Edmonton time<br />
+            <strong style={{ color: 'var(--nv-ink)' }}>Where:</strong> Video call · times shown in your time zone<br />
             <span>Each call is 15 minutes.</span>
           </div>
         </div>
