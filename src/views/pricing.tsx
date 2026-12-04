@@ -2,7 +2,7 @@ import { BookingTrigger } from '@/components/booking';
 import { Link } from 'wouter';
 import { Check, CtaBand, Faq, Grid, H2, PageIntro, Reveal, SimpleCard } from '@/components/site';
 
-const INCLUDED = ['Done-for-you setup', 'Every utility portal you use', 'Vendor invoices and receipts', 'Duplicate, spike and missing-bill checks', 'Posting to your accounting system', 'Access for your whole team', 'Approval rules and limits', 'Full record of every action', 'A year of past bills reviewed for refunds', 'Support from a real person in Edmonton'];
+const INCLUDED = ['Done-for-you setup', 'Every utility portal you use', 'Vendor invoices and receipts', 'Duplicate, spike and missing-bill checks', 'Posting to your accounting system', 'Access for your whole team', 'Approval rules and limits', 'Full record of every action', 'A year of past bills reviewed for refunds', 'Support from a real person'];
 const REPLACES = [
   ['Hours of data entry', 'Logging into portals, downloading, renaming and keying every bill.'],
   ['Late fees', 'Bills that never arrived or sat in the wrong inbox.'],
