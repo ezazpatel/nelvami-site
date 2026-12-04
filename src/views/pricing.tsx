@@ -2,12 +2,11 @@ import { BookingTrigger } from '@/components/booking';
 import { Link } from 'wouter';
 import { Check, CtaBand, Faq, Grid, H2, PageIntro, Reveal, SimpleCard } from '@/components/site';
 
-const INCLUDED = ['Done-for-you setup', 'Every utility portal you use', 'Vendor invoices and receipts', 'Duplicate, spike and missing-bill checks', 'Posting to your accounting system', 'Access for your whole team', 'Approval rules and limits', 'Full record of every action', 'A year of past bills reviewed for refunds', 'Support from a real person'];
+const INCLUDED = ['Done-for-you setup', 'Your utility portals, connected during setup', 'Vendor invoices and receipts', 'Duplicate and unusual-amount checks', 'Exports for your accounting system', 'Access for your whole team', 'Approval by the people you choose', 'Full record of every action', 'A year of past bills reviewed for refunds', 'Support from a real person'];
 const REPLACES = [
   ['Hours of data entry', 'Logging into portals, downloading, renaming and keying every bill.'],
   ['Late fees', 'Bills that never arrived or sat in the wrong inbox.'],
   ['Paying twice', 'Duplicate invoices and bills listed twice in a spreadsheet.'],
-  ['Tenant usage', 'Power and gas still in the owner name after a tenant moves in.'],
 ];
 
 export default function Pricing() {

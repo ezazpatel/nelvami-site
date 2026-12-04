@@ -2,19 +2,19 @@ import { CtaBand, Faq, Grid, H2, PageIntro, Reveal, SimpleCard } from '@/compone
 
 const ITEMS = [
   ['Encrypted everywhere', 'Your data is encrypted at rest and in transit.'],
-  ['Passwords nobody can read', 'Portal logins sit in an encrypted vault. Not even our team can see them.'],
+  ['Passwords locked away', 'Portal logins sit in an encrypted vault that only the bill fetcher can open.'],
   ['Two-step sign-in for everyone', 'Every user signs in with a password and a second step on their phone.'],
-  ['Nothing moves without you', 'Bills post only after an approval or a rule you set. Nelvami never pays bills or moves money.'],
-  ['Limits you control', 'Choose who approves what, up to what amount, for which properties.'],
-  ['A record that cannot be edited', 'Every fetch, check, approval and post is recorded with who, what and when.'],
+  ['Nothing moves without you', 'Nothing goes to your books without your approval. Nelvami never pays bills or moves money.'],
+  ['You choose who approves', 'Decide who on your team can approve bills.'],
+  ['A record that cannot be edited', 'Every fetch, check, approval and export is recorded with who, what and when.'],
   ['Private to your company', 'Your data is never shared with other clients and never used to train public AI models.'],
-  ['Yours to take with you', 'Export every bill, record and approval at any time, in standard formats.'],
+  ['Yours to take with you', 'Export your bills at any time, in standard formats.'],
 ];
 const LOG = [
   ['Nov 23, 6:02 am', 'Fetched EPCOR bill · Unit 1207'],
-  ['Nov 23, 6:03 am', 'Flagged: tenant moved in Oct 1'],
+  ['Nov 23, 6:03 am', 'Flagged: up 138% on normal'],
   ['Nov 23, 8:41 am', 'Approved by Dana · note added'],
-  ['Nov 23, 8:41 am', 'Posted to Yardi · PDF attached'],
+  ['Nov 23, 8:41 am', 'Exported for Yardi'],
 ];
 
 export default function Security() {
@@ -40,7 +40,7 @@ export default function Security() {
         </Reveal>
       </section>
       <Faq title="Security questions" items={[
-        ['Who at Nelvami can see our data?', 'Only the people supporting your account, and only when needed to help you. Every access is logged.'],
+        ['Who at Nelvami can see our data?', 'Only the people supporting your account, and only when needed to help you. Every change in your account is logged.'],
         ['Do you use our data to train AI?', 'No. Your data is used only to run your account.'],
         ['Can we get a copy of your security details for our board?', 'Yes. Ask on your call and we will send a one-page summary.'],
       ]} />

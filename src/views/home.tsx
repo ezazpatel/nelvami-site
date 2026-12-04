@@ -5,17 +5,16 @@ import { Check, Cross, Grid, H2, Reveal } from '@/components/site';
 import { FilmEmbed } from '@/components/film-embed';
 
 const QS = [
-  { q: 'What needs me today?', a: 'Overnight I fetched 46 utility bills and 12 invoices. 55 matched your rules and are posted to Yardi. Three need a quick yes from you, starting with an ATCO bill at Riverside that is up 138%.', src: '58 bills · Nov 23', meta: 'Takes about 2 minutes' },
+  { q: 'What needs me today?', a: 'Overnight I fetched 46 utility bills and 12 invoices. 55 matched your rules and are ready for Yardi. Three need a quick yes from you, starting with an ATCO bill at Riverside that is up 138%.', src: '58 bills · Nov 23', meta: 'Takes about 2 minutes' },
   { q: 'Do we have every EPCOR bill?', a: 'Yes. All 212 accounts have their November bill. The last one came in at 6:02 this morning, and every one is coded to its property and unit.', src: '212 EPCOR accounts', meta: 'Nothing missing' },
   { q: 'Why is the ATCO bill so high?', a: 'Riverside Building B used 1,612 GJ of gas this month against a normal 662 GJ, with similar weather. That is up 138% and usually points to a stuck boiler valve or a leak. I would send maintenance before the next cycle.', src: 'ATCO Gas · Oct 15 to Nov 14', meta: 'Compared with the last 6 bills' },
   { q: 'When did we last pay the plumber?', a: 'Northside Plumbing was last paid $1,146.60 on Nov 10 for a hot water valve at Riverside Flats, Unit 304. They have since sent the same invoice again, so I held that copy as a duplicate.', src: 'INV-20431 · Audit trail', meta: 'Answered from 2 records' },
 ];
 
 const BILLS = [
-  { vendor: 'ATCO Gas', where: 'Riverside Flats · Building B boiler', amount: '$4,812.36', flag: 'Up 138% on normal', why: 'Gas use jumped while the weather did not. That usually means a stuck boiler valve or a leak.', tip: 'approve it, and send maintenance to check the boiler this week.', ok: 'Approved and posted to Yardi. Maintenance ticket drafted for Building B.', no: 'Rejected. Held for review with ATCO.' },
+  { vendor: 'ATCO Gas', where: 'Riverside Flats · Building B boiler', amount: '$4,812.36', flag: 'Up 138% on normal', why: 'Gas use jumped while the weather did not. That usually means a stuck boiler valve or a leak.', tip: 'approve it, and send maintenance to check the boiler this week.', ok: 'Approved and ready for Yardi. Maintenance ticket drafted for Building B.', no: 'Rejected. Held for review with ATCO.' },
   { vendor: 'Northside Plumbing', where: 'Riverside Flats · Unit 304', amount: '$1,146.60', flag: 'Already paid Nov 10', why: 'Same invoice number as one paid by EFT two weeks ago. It looks like they sent it twice.', tip: 'reject it as a duplicate. I will let the vendor know.', ok: 'Approved. Note: this one was already paid once.', no: 'Rejected as a duplicate. $1,146.60 saved. Vendor notified.' },
-  { vendor: 'EPCOR', where: 'Millcreek · Unit 1207', amount: '$86.42', flag: 'Tenant moved in Oct 1', why: 'This unit is leased, but the power is still in your name. You have paid $170.53 that the tenant owes.', tip: 'approve it, and I will draft the transfer and the recharge to the tenant.', ok: 'Approved. Transfer to tenant and $170.53 recharge drafted.', no: 'Rejected. Flagged for the leasing team.' },
-  { vendor: 'ENMAX', where: 'Bow Crossing · Common areas', amount: '$2,876.10', flag: 'Corrected bill', why: 'ENMAX reissued last month with a lower amount. The old bill for $3,140.55 is already voided.', tip: 'approve the corrected bill. You save $264.45.', ok: 'Approved the corrected bill and posted to Yardi. $264.45 saved.', no: 'Rejected. Kept the old bill on hold.' },
+  { vendor: 'ENMAX', where: 'Bow Crossing · Common areas', amount: '$2,876.10', flag: 'Corrected bill', why: 'ENMAX reissued last month with a lower amount. The old bill for $3,140.55 is already voided.', tip: 'approve the corrected bill. You save $264.45.', ok: 'Approved the corrected bill. It's ready for Yardi. $264.45 saved.', no: 'Rejected. Kept the old bill on hold.' },
 ];
 
 const Arrow = () => (
@@ -29,7 +28,7 @@ function AskDemo() {
     <section id="ask" className="flex flex-col items-center text-center" style={{ maxWidth: 900, margin: '0 auto', padding: '88px 24px 32px', gap: 22, scrollMarginTop: 12 }}>
       <Reveal className="flex flex-col items-center" style={{ gap: 22 }}>
         <h2 className="nv-display" style={{ margin: 0, fontSize: 'clamp(40px,7vw,64px)', lineHeight: 1.02, letterSpacing: '-0.04em' }}>Your bills, handled. You just say yes.</h2>
-        <p style={{ margin: 0, fontSize: 'clamp(17px,2vw,20px)', color: 'var(--nv-body)', maxWidth: 660, textWrap: 'balance' }}>Every utility bill and invoice fetched, checked, coded and posted for you. No more portal logins, spreadsheets or late fees. Tap a question to see how it answers.</p>
+        <p style={{ margin: 0, fontSize: 'clamp(17px,2vw,20px)', color: 'var(--nv-body)', maxWidth: 660, textWrap: 'balance' }}>Every utility bill and invoice fetched, checked and coded for you. No more portal logins, spreadsheets or late fees. Tap a question to see how it answers.</p>
       </Reveal>
       <div className="w-full flex flex-col items-end" style={{ maxWidth: 720, marginTop: 10, gap: 6 }}>
         <span key={'q' + i} className="nv-rise" style={{ background: 'var(--nv-ink)', color: 'var(--nv-bg)', padding: '12px 18px', borderRadius: '20px 20px 6px 20px', fontSize: 17, textAlign: 'left' }} data-testid="text-question">{cur.q}</span>
@@ -81,7 +80,7 @@ function Review() {
       </Reveal>
       <Reveal delay={120} className="nv-card flex flex-col" style={{ flex: '1 1 min(440px, 100%)', borderRadius: 22, padding: 'clamp(18px,4vw,26px)', boxShadow: '0 10px 40px rgba(28,35,38,0.08)', gap: 16, minHeight: 430 }}>
         <div className="flex justify-between flex-wrap" style={{ gap: 10, fontSize: 13, color: 'var(--nv-mute)' }}>
-          <span>212 bills in · 208 posted automatically</span><span data-testid="text-review-count">{done ? `${n} of ${n}` : `${s.r + 1} of ${n}`}</span>
+          <span>212 bills in · 208 cleared automatically</span><span data-testid="text-review-count">{done ? `${n} of ${n}` : `${s.r + 1} of ${n}`}</span>
         </div>
         <div style={{ height: 4, background: '#ece6da', borderRadius: 4, overflow: 'hidden' }}>
           <div style={{ width: '100%', height: '100%', background: 'var(--nv-teal)', transform: `scaleX(${pct / 100})`, transformOrigin: 'left', transition: 'transform .4s cubic-bezier(.2,.7,.3,1)' }} />
@@ -122,15 +121,14 @@ function Review() {
 }
 
 const NOW = ['Log into a dozen utility portals, one account at a time.', 'Download, rename and file hundreds of PDFs.', 'Key every bill into Yardi or QuickBooks by hand.', 'Notice a missing bill when the late fee arrives.', 'Dig through email when an owner asks a question.'];
-const WITH = ['Every bill is already in, the morning it is issued.', 'Coded to the right property and unit, and checked.', 'Posted to your system the moment you approve.', 'Spikes, duplicates and missing bills flagged first.', 'Any question answered in seconds, with the bill attached.'];
+const WITH = ['Every bill is already in, the morning it is issued.', 'Coded to the right property and unit, and checked.', 'Ready for your accounting system the moment you approve.', 'Spikes and duplicates flagged first.', 'Any question answered in seconds, with the bill attached.'];
 const STEPS = [
   { tag: 'You · 30 minutes', you: true, t: 'One setup call', b: 'Tell us your properties and add your portal logins to a secure vault. That is everything we need from you.' },
   { tag: 'Us · done for you', you: false, t: 'We set it all up', b: 'We connect every account, map it to your properties and units, link your accounting system and load your past bills.' },
-  { tag: 'Nelvami · every night', you: false, t: 'It runs itself', b: 'Bills are fetched, checked and coded overnight. Routine ones post on rules you set. Only the odd ones wait for you.' },
+  { tag: 'Nelvami · every night', you: false, t: 'It runs itself', b: 'Bills are fetched, checked and coded overnight. Only the odd ones wait for you.' },
   { tag: 'You · a few taps', you: true, t: 'Say yes', b: 'Approve the flagged bills one at a time with a short note. Ask anything whenever you like. That is the job now.' },
 ];
 const MONEY = [['$9,479', 'One bill listed twice in the payables sheet for six months.'], ['$9,970', 'Four bills identical to the month before, to the cent.'], ['$338.61', 'A credit left behind on a closed account, never claimed.']];
-const SYS = ['Yardi Voyager', 'QuickBooks', 'Xero', 'Buildium', 'Rent Manager', 'Condo Manager'];
 const UTIL = ['EPCOR', 'ATCO', 'ENMAX', 'Direct Energy', 'Telus', 'and more'];
 
 export default function Home() {
@@ -211,7 +209,7 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
-          <p style={{ margin: 0, color: '#9aa3a4', fontSize: 14 }}>Also flagged automatically: tenant usage left in the owner's name, reissued bills, rate changes, late fees and bills that never arrived.</p>
+          <p style={{ margin: 0, color: '#9aa3a4', fontSize: 14 }}>Also found in that review: tenant usage left in the owner's name, reissued bills, rate changes, late fees and bills that never arrived.</p>
         </div>
       </section>
 
@@ -230,12 +228,12 @@ export default function Home() {
         <Reveal className="flex flex-col" style={{ gap: 14 }}>
           <h2 className="nv-display" style={{ margin: 0, fontSize: 28, letterSpacing: '-0.02em' }}>Keep the system you have. Nothing to switch.</h2>
           <div className="flex flex-wrap" style={{ gap: 10 }}>
-            {SYS.map((x) => <span key={x} style={{ border: '1px solid var(--nv-line)', background: 'var(--nv-card)', borderRadius: 999, padding: '8px 16px', fontSize: 15 }}>{x}</span>)}
+            <p style={{ margin: 0, fontSize: 18, color: 'var(--nv-body)' }}>During setup we connect Nelvami to the accounting system you already use, with your chart of accounts and coding rules.</p>
             {UTIL.map((x) => <span key={x} style={{ background: 'var(--nv-sand)', borderRadius: 999, padding: '8px 16px', fontSize: 15 }}>{x}</span>)}
           </div>
         </Reveal>
         <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px,100%), 1fr))', gap: 28 }}>
-          {[['Your data is encrypted', 'Encrypted at rest and in transit, and never used to train AI.'], ['Passwords nobody can see', 'Portal logins live in an encrypted vault, with two-factor sign-in for every user.'], ['Nothing moves without you', 'Bills post only after your approval or a rule you set, and every step is on record.']].map(([t, d], k) => (
+          {[['Your data is encrypted', 'Encrypted at rest and in transit, and never used to train AI.'], ['Passwords locked away', 'Portal logins live in an encrypted vault, with two-factor sign-in for every user.'], ['Nothing moves without you', 'Nothing goes to your books without your approval, and every step is on record.']].map(([t, d], k) => (
             <Reveal key={t} delay={k * 90}>
               <h3 style={{ margin: '0 0 6px', fontSize: 18, fontWeight: 600 }}>{t}</h3>
               <p style={{ margin: 0, color: 'var(--nv-body)', fontSize: 16 }}>{d}</p>

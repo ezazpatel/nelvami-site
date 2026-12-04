@@ -310,7 +310,7 @@ const U=t=>'<div class="mu">'+t+'</div>';
 const A=h=>'<div class="ma"><div class="who"><i></i>Nelvami</div>'+h+'</div>';
 const DOTS=A('<div class="dots"><i></i><i></i><i></i></div>');
 const R1=(anim)=>A('<p class="big">58 bills in. 55 are ready. 3 need you.</p><div class="seg'+(anim?'':' on')+'"><i class="g"></i><i class="r"></i></div><div class="seglab"><span><b>55</b> ready to post</span><span><b class="r">3</b> need you</span></div>');
-const CARD=(done)=>A('<p>First one: ATCO Gas at Riverside Flats.</p><div class="rc'+(done?' done':'')+'"><div class="rt"><div><b>ATCO Gas</b><span>Riverside Flats · Building B · Gas</span></div><span class="mono">$4,812.36</span></div><div class="rflag">Up 138% on normal</div><p class="tip"><b>Suggestion:</b> approve it, and send maintenance to check the boiler.</p><div class="acts"><span class="btn no">Reject</span><span class="btn">Skip</span><span class="btn pri">Approve<i class="tap"></i></span></div><div class="ok">✓ Approved and sent to Yardi.</div></div>');
+const CARD=(done)=>A('<p>First one: ATCO Gas at Riverside Flats.</p><div class="rc'+(done?' done':'')+'"><div class="rt"><div><b>ATCO Gas</b><span>Riverside Flats · Building B · Gas</span></div><span class="mono">$4,812.36</span></div><div class="rflag">Up 138% on normal</div><p class="tip"><b>Suggestion:</b> approve it, and send maintenance to check the boiler.</p><div class="acts"><span class="btn no">Reject</span><span class="btn">Skip</span><span class="btn pri">Approve<i class="tap"></i></span></div><div class="ok">✓ Approved and ready for Yardi.</div></div>');
 function chat(s,hist){
   s.insertAdjacentHTML('beforeend','<div class="when">'+ic.sun+'<span class="mono">6:30 am</span></div><div class="win"><div class="wbar">'+logo(28)+'Nelvami<span>Northgate Residential</span></div><div class="thread">'+hist.join('')+'</div><div class="comp"><span class="cq">Ask about any bill, vendor or unit</span><span class="go">'+ic.arrow+'</span></div></div>');
   const th=q(s,'.thread'),cq=q(s,'.cq');
@@ -386,12 +386,12 @@ const scenes=[
   return{acts:a};
 }},
 /* 6 check */
-{d:4.5,dark:1,say:'Nothing slips through. The ATCO bill next to its last 6 bills. Up 138%. It also catches duplicates, missing bills and tenant usage in your name.',build(s){
+{d:4.5,dark:1,say:'Nothing slips through. The ATCO bill next to its last 6 bills. Up 138%. It also catches duplicates and totals that do not add up.',build(s){
   const v=[1940,2105,1988,2060,1996,2043,4812.36],mo=['May','Jun','Jul','Aug','Sep','Oct','Nov'],sc=300/4812.36;
   s.innerHTML='<div class="hd rv">Nothing slips through.</div><div class="cap6 rv"><b>ATCO Gas</b> · Riverside Flats, Building B</div><div class="bars">'+
    '<div class="avg rv" style="bottom:'+Math.round(2022*sc)+'px"><span>Normal $2,022</span></div>'+
    v.map((x,i)=>'<div class="b'+(i==6?' now':'')+'" style="left:'+(i*106)+'px" data-h="'+Math.round(x*sc)+'"></div><div class="bv rv" style="left:'+(i*106)+'px;bottom:'+(Math.round(x*sc)+8)+'px">$'+Math.round(x).toLocaleString('en-US')+'</div><div class="bl" style="left:'+(i*106)+'px">'+mo[i]+'</div>').join('')+
-   '</div><div class="flag rv">Up 138%</div><div class="tags">'+[[ic.dup,'Duplicates'],[ic.miss,'Missing bills'],[ic.user,'Tenant usage in your name']].map(t=>'<span class="tag rv">'+t[0]+t[1]+'</span>').join('')+'</div>';
+   '</div><div class="flag rv">Up 138%</div><div class="tags">'+[[ic.dup,'Duplicates'],[ic.miss,'Totals that do not add up']].map(t=>'<span class="tag rv">'+t[0]+t[1]+'</span>').join('')+'</div>';
   const b=qa(s,'.b'),bv=qa(s,'.bv');
   const a=[[100,()=>{on(q(s,'.hd'));on(q(s,'.cap6'))}]];
   b.forEach((e,i)=>a.push([i<6?250+i*110:1250,()=>{e.style.height=e.dataset.h+'px';setTimeout(()=>on(bv[i]),i<6?350:700)}]));
@@ -400,7 +400,7 @@ const scenes=[
   return{acts:a};
 }},
 /* 7 your rules, your system (wording to match the screenshot) */
-{d:5,dark:1,say:'Nelvami follows your coding rules: Riverside Flats, Building B, 5110 Gas, then Yardi. It posts to the system you already use. Nothing to change.',build(s){
+{d:5,dark:1,say:'Nelvami follows your coding rules: Riverside Flats, Building B, 5110 Gas, then Yardi. Set up for the system you already use. Nothing to change.',build(s){
   const N=[['Property','Riverside Flats'],['Building','Building B'],['GL code','5110 Gas'],['Your system','Yardi']];
   s.innerHTML='<div class="hd rv">Nelvami follows your coding rules.</div><div class="path">'+N.map((n,i)=>(i?'<span class="chev">'+ic.chev+'</span>':'')+'<div class="node'+(i==3?' sys':'')+'"><small>'+n[0]+'</small><div>'+n[1]+'</div></div>').join('')+'</div><div class="mcard rv"><b>ATCO Gas</b><span>$4,812.36</span><em>✓ Posted</em></div><div class="sysl rv">It posts to the system you already use.<br><span>Nothing to change.</span></div>';
   const nd=qa(s,'.node'),mc=q(s,'.mcard'),X=i=>(105+i*294)+'px';mc.style.left=X(0);
@@ -416,7 +416,7 @@ const scenes=[
   return{acts:[[1450,()=>c.send()],[1750,()=>{dots=c.add(DOTS)}],[2500,()=>{dots.remove();const r=c.add(R1(true));setTimeout(()=>on(q(r,'.seg')),120)}]],frame:c.frame};
 }},
 /* 9 say yes */
-{d:4,sp:.8,dark:0,say:'The ATCO bill appears with a suggestion. Approve is pressed. Approved and sent to Yardi. Nothing goes into your books without your OK or a rule you set.',build(s){
+{d:4,sp:.8,dark:0,say:'The ATCO bill appears with a suggestion. Approve is pressed. Approved and ready for Yardi. Nothing goes into your books without your OK or a rule you set.',build(s){
   const c=chat(s,[U('Morning. What needs me?'),R1(false)]);let dots,card;
   s.insertAdjacentHTML('beforeend','<div class="rule rv">Nothing goes into your books without your OK or a rule you set.</div>');
   return{acts:[[150,()=>{dots=c.add(DOTS)}],[750,()=>{dots.remove();card=c.add(CARD(false))}],[1900,()=>{const b=q(card,'.btn.pri');b.classList.add('press');q(b,'.tap').classList.add('go2')}],[2200,()=>q(card,'.rc').classList.add('done')],[2700,()=>on(q(s,'.rule'))]]};
@@ -428,8 +428,8 @@ const scenes=[
   return{acts:[[1200,()=>c.send()],[1450,()=>{dots=c.add(DOTS)}],[2150,()=>{dots.remove();c.add(A('<p class="big">This was sent twice. You already paid it Nov 10.</p><div class="att"><div class="pdf">PDF</div><div><b>Northside Plumbing · INV-20431</b><span>$1,146.60 · Riverside Flats, Unit 304</span><div class="pills"><span class="pill t">Paid Nov 10 · EFT</span><span class="pill x">Second copy held</span></div></div></div>'))}]],frame:c.frame};
 }},
 /* 11 safe and simple */
-{d:4,dark:0,say:'Works with Yardi, QuickBooks, Xero and more. Your data stays encrypted. Setup is one call. We do the rest.',build(s){
-  const L=['Works with Yardi, QuickBooks, Xero and more.','Your data stays encrypted.','Setup is one call. We do the rest.'];
+{d:4,dark:0,say:'Connected to your accounting system during setup. Your data stays encrypted. Setup is one call. We do the rest.',build(s){
+  const L=['Connected to your accounting system during setup.','Your data stays encrypted.','Setup is one call. We do the rest.'];
   s.innerHTML='<div class="lines">'+L.map(l=>'<div class="line rv"><span class="ck">'+ic.check+'</span>'+l+'</div>').join('')+'</div>';
   return{acts:qa(s,'.line').map((e,i)=>[250+i*1050,()=>on(e)])};
 }},

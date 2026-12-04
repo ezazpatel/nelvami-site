@@ -1,11 +1,11 @@
 # Nelvami
 
-> Nelvami is one chat for all your accounts payable, built for property managers. It logs in to utility portals, collects and reads bills, checks them, follows the client's GL coding rules and posts them to the accounting system. Property managers only review the few bills that need a person, and can ask about any bill in plain words.
+> Nelvami is one chat for all your accounts payable, built for property managers. It logs in to utility portals, collects and reads bills, checks them, follows the client's GL coding rules and prepares them for the accounting system. Property managers only review the few bills that need a person, and can ask about any bill in plain words.
 
 ## Pages
 
-- [How it works](https://nelvami.com/how-it-works): from portal login to posted bill, setup steps and common questions
+- [How it works](https://nelvami.com/how-it-works): from portal login to approved bill, setup steps and common questions
 - [Pricing](https://nelvami.com/pricing): one monthly fee priced by the number of doors managed, everything included
-- [Security](https://nelvami.com/security): data encrypted at rest and in transit, access logged, never used to train AI
+- [Security](https://nelvami.com/security): data encrypted at rest and in transit, every action logged, never used to train AI
 - [About](https://nelvami.com/about): why Nelvami exists and who it is for
 - [Book a call](https://nelvami.com/book): 15-minute video call with the founder

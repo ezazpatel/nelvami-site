@@ -11,7 +11,7 @@ export default function Book() {
           <p className="nv-rise" style={{ margin: 0, color: 'var(--nv-body)', fontSize: 19, animationDelay: '80ms' }}>Book a 15-minute video call with Nelvami’s founder. Bring a question, or simply see how the work gets done.</p>
           <ul className="flex flex-col nv-rise" style={{ margin: '8px 0 0', padding: 0, listStyle: 'none', gap: 14, animationDelay: '160ms' }}>
             {[
-              'Watch Nelvami fetch, check and post real utility bills.',
+              'Watch Nelvami fetch, check and code real utility bills.',
               'Ask anything about your accounts-payable workflow.',
               'Get a clear view of pricing and what setup involves.',
             ].map((item) => <li key={item} className="flex" style={{ gap: 12 }}><Check /><span>{item}</span></li>)}

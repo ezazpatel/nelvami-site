@@ -3,9 +3,9 @@ import { CtaBand, Faq, Grid, H2, PageIntro, Reveal, SimpleCard } from '@/compone
 const STEPS = [
   ['Fetch', 'Every night', 'Nelvami logs into EPCOR, ATCO, ENMAX and your other portals, reads vendor invoices from your AP inbox, and picks up receipts your team snaps on their phones.'],
   ['Read', 'Seconds per bill', 'It pulls out the account, amount, due date, service dates and usage. No templates to build, no typing.'],
-  ['Check', 'Against every past bill', 'Duplicates, spikes, missing bills, rate changes, reissued bills and tenant usage still in your name are flagged before anything moves.'],
+  ['Check', 'Against every past bill', 'Duplicates, unusual amounts and totals that do not add up are flagged before anything moves.'],
   ['Code', 'To your chart of accounts', 'Each bill goes to the right property, unit and GL code, learned from how your team already codes.'],
-  ['Post', 'After your yes', 'Approved bills post to your accounting system with the PDF attached. Routine bills can post on rules you set.'],
+  ['Export', 'After your yes', 'Approved bills go into an import file for your accounting system, set up for you during onboarding.'],
 ];
 
 const KINDS = [
@@ -16,11 +16,11 @@ const KINDS = [
 ];
 
 export const FAQ: [string, string][] = [
-  ['Do we have to change our accounting system?', 'No. Nelvami posts into Yardi, QuickBooks, Xero, Buildium, Rent Manager and others. Your books stay where they are.'],
-  ['Does Nelvami pay the bills?', 'No. It gets bills ready and posts them. You keep paying the way you do today, so money never moves without you.'],
+  ['Do we have to change our accounting system?', 'No. During setup we connect Nelvami to the accounting system you already use. Your books stay where they are.'],
+  ['Does Nelvami pay the bills?', 'No. It gets bills ready for your books. You keep paying the way you do today, so money never moves without you.'],
   ['What if a utility changes its website?', 'We watch every fetch. If a portal changes, we fix it, usually before the bill is due. You will see it in the morning message if anything is late.'],
-  ['Who can approve bills?', 'You choose. Set who can approve, up to what amount, for which properties. Every approval is recorded.'],
-  ['What if it gets something wrong?', 'Nothing posts without your approval or a rule you set. Correct it once in plain words and it learns for next time.'],
+  ['Who can approve bills?', 'You choose who on your team can approve. Every approval is recorded.'],
+  ['What if it gets something wrong?', 'Nothing goes to your books without your approval. Correct it in plain words in the chat.'],
 ];
 
 const Me = ({ children, d }: { children: string; d: number }) => (
@@ -32,7 +32,7 @@ const Me = ({ children, d }: { children: string; d: number }) => (
 export default function HowItWorks() {
   return (
     <>
-      <PageIntro tag="How it works" title="From portal login to posted bill, without you." sub="Nelvami does the whole job overnight. You only see the few bills that need a person, and you can ask about any of them in plain words." />
+      <PageIntro tag="How it works" title="From portal login to approved bill, without you." sub="Nelvami does the whole job overnight. You only see the few bills that need a person, and you can ask about any of them in plain words." />
 
       <section className="relative flex flex-col" style={{ maxWidth: 980, margin: '0 auto', padding: '24px 24px 40px', gap: 16 }}>
         <div aria-hidden="true" className="absolute" style={{ left: 'calc(24px + clamp(20px,4vw,26px) - 1px)', top: 60, bottom: 80, width: 2, background: 'var(--nv-line)' }} />
@@ -66,7 +66,7 @@ export default function HowItWorks() {
         <div className="nv-card flex flex-col" style={{ flex: '1 1 min(480px,100%)', borderRadius: 24, padding: 'clamp(18px,4vw,26px)', boxShadow: '0 10px 40px rgba(28,35,38,0.08)', gap: 14 }}>
           <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--nv-mute)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Example conversation</span>
           <Me d={0}>Morning. What needs me?</Me>
-          <Reveal delay={250}><p style={{ margin: 0 }}>Overnight I fetched 46 utility bills and 12 invoices. 55 are posted to Yardi. Three need you: an ATCO bill up 138%, a plumbing invoice sent twice, and a unit where the tenant's power is still in your name.</p></Reveal>
+          <Reveal delay={250}><p style={{ margin: 0 }}>Overnight I fetched 46 utility bills and 12 invoices. 55 are ready for Yardi. Three need you: an ATCO bill up 138%, a plumbing invoice sent twice, and a bill whose total does not add up.</p></Reveal>
           <Me d={500}>Show me the plumbing one.</Me>
           <Reveal delay={750}><p style={{ margin: 0 }}>Northside Plumbing sent invoice 20431 again. You paid it on Nov 10 by EFT. I suggest rejecting this copy. Should I let them know?</p></Reveal>
           <Reveal delay={950} className="flex flex-wrap" style={{ gap: 8 }}>

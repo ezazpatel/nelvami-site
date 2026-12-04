@@ -3,6 +3,6 @@ import Page from '@/layouts/Page.astro';
 import App from '@/App';
 import { FAQ } from '@/views/how-it-works'; const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
 ---
-<Page title="How Nelvami works | From portal login to posted bill" description="Nelvami fetches, reads, checks and codes your bills overnight. You only see the few that need a person, and can ask about any bill in plain words." path="/how-it-works" schema={schema}>
+<Page title="How Nelvami works | From portal login to approved bill" description="Nelvami fetches, reads, checks and codes your bills overnight. You only see the few that need a person, and can ask about any bill in plain words." path="/how-it-works" schema={schema}>
   <App client:load view="how-it-works" path="/how-it-works" />
 </Page>
